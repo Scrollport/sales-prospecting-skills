@@ -99,32 +99,28 @@ from the inspect response, not from memory or this table. If a tool here is
 gone, choose the closest live tool for the same job, inspect it and say so in
 the plan.
 
-| Job | Tool | Price on 14 Oct 2026 |
+| Job | Tool | Price on 23 Dec 2026 |
 | --- | --- | --- |
 | Find a website from a company name | `hunter.domain-finder` | $0.0025 |
 | Company data: industry, size, location, description | `hunter.companies-enrich` | $0.0067 |
-| News from the last 90 days, dated and linked | `serper.google-search` | $0.0025 |
-| Read a page your own reader can't | `brightdata.web-scrape` | $0.0033 |
+| News from the last 90 days, dated and linked | `scrapecreators.v1-google-search` | $0.0027 |
+| Read a page your own reader can't | `firecrawl.web-scrape` | $0.0025 |
 | People step 1: list the staff, with titles | `leadmagic.employee-finder` | $0.0175 for 10 people, $0.035 for 20 |
 | People step 2: search by title, with work email | `hunter.domain-email-search-flex` | $0.0335 for up to 10 people |
-| People step 3: by title, only while it answers | `findymail.search-employees` | $0.0278 for 1 person |
 | Confirm a current role, when needed | `exa.people-search` | $0.0098 |
-| Work email for people from steps 1 and 3 | `quickenrich.people-email-find` | $0.0068 |
+| Work email for a person from step 1 | `quickenrich.people-email-find` | $0.0068 |
 | Work email, second try | `leadmagic.people-email-find` | $0.035 |
 | Check the email | `millionverifier.people-email-verify` | $0.0025 |
 
-Three prices depend on a size setting, and the listed price is the most one
-call can cost. LeadMagic's list is billed per person asked for, so `limit` 10
-costs half the listed price for 20. Hunter's title search is billed per 10
-results, so `limit` 10 costs a tenth of the price listed for 100. Findymail is
-billed per person returned, so `count` 1 costs a twentieth of the price listed
-for 20. If you can't tell how a setting changes the price, quote the listed
-price.
+Two prices depend on a size setting, and the listed price is the most one call
+can cost. LeadMagic's list is billed per person asked for, so `limit` 10 costs
+half the listed price for 20. Hunter's title search is billed per 10 results,
+so `limit` 10 costs a tenth of the price listed for 100. If you can't tell how
+a setting changes the price, quote the listed price.
 
 Check that people steps 1 and 2 are live before relying on them. If neither is,
 say that people search is unavailable right now and offer to research fit and
-why now only, without contacts. Step 3 joins whenever inspect shows it live
-and it answers; nothing in this Skill needs to change when it does.
+why now only, without contacts.
 
 Read the available balance with `get_wallet` (free).
 
@@ -147,20 +143,20 @@ replacements   only when the list is longer than T: up to T more companies ×
 ```
 
 Count the staff list at the 20-person price unless company data already shows
-50 staff or fewer. At 14 Oct 2026 prices a company costs at most $0.1444 and a
-replacement $0.015, so 10 companies from a longer list cost at most $1.60
-($1.45 when the list has exactly 10) and 5 cost at most $0.80. If you can't
-read web pages yourself, add $0.0033 per company and per replacement: $1.66,
-$1.48 and $0.83. Leave out steps you won't need, such as website lookups for
+50 staff or fewer. At 23 Dec 2026 prices a company costs at most $0.1438 and a
+replacement $0.0144, so 10 companies from a longer list cost at most $1.59
+($1.44 when the list has exactly 10) and 5 cost at most $0.80. If you can't
+read web pages yourself, add $0.0025 per company and per replacement: $1.64,
+$1.47 and $0.82. Leave out steps you won't need, such as website lookups for
 companies given with a website and anything Find Leads handed over, then round
 up to the cent. Most runs cost far less: seven companies handed over by Find
-Leads cost at most $0.05.
+Leads cost at most $0.04.
 
 Show the plan, with the titles, in plain words and ask once, for example:
 
 > I'll research the first 10 companies on your list: what they do, any news or
 > hiring in the last 90 days, and the right Head of Finance with a work email
-> checked today. Maximum $1.60: you pay only for calls that complete, and most
+> checked today. Maximum $1.59: you pay only for calls that complete, and most
 > runs cost less. About 10 minutes. Shall I start?
 
 If the available balance is below the maximum, say so and offer 5 companies
@@ -193,10 +189,14 @@ Fetch these at the same time:
 
 1. **Company data:** what they do, staff count, location. When Find Leads
    handed the company over today, its company data is this source: reuse it.
-2. **News from the last 90 days:** `type` "news", `query` the company name in
-   quotes plus its city or website, `num` 10, and `gl` the company's
-   two-letter country code. Opening an item to read its exact date is part of
-   this source, not a fourth one.
+2. **News from the last 90 days:** `region` the company's two-letter country
+   code, and `query` the company name in quotes, a word for its trade, event
+   words, then `after:` with the date 90 days ago. For example: "Northwind
+   Dental" dentists (appoints OR acquires OR acquisition OR opens OR expansion
+   OR funding OR investment) after:2026-09-24. Most results open with their
+   date. This is a web search, so ignore directories, menus, job adverts,
+   profiles and pages that only changed. Opening an item to read its exact date
+   is part of this source, not a fourth one.
 3. **One page of their own site:** the one most likely to show fit or a reason
    to act now, such as careers, news, blog or about. Read it yourself if you
    can (free). If the site blocks your reader, or you can't read web pages,
@@ -221,9 +221,10 @@ a new office, market or product, an acquisition, a rule they must now meet, or
 a public complaint the product would solve. It needs a date and a link to the
 page itself, never a search-results link, and that page must name the company.
 When the news search shows a relative date such as "3 months ago", open the
-item and read its exact date before you decide. Make sure the item is about
-this company, not one with a similar name. Anything older than 90 days does not
-count. An award counts only if it is from the last 90 days and relates to what
+item and read its exact date before you decide. The date that counts is when it
+happened, not when it was written about: an article from last week about a
+departure in June doesn't count. Make sure the item is about this company, not
+one with a similar name. Anything older than 90 days does not count. An award counts only if it is from the last 90 days and relates to what
 the user sells; anniversaries and general rankings, such as best places to
 work, don't count. Say what happened in plain words; a trigger is a reason to
 reach out, not proof that they need the product.
@@ -240,8 +241,6 @@ in order:
 2. **Search by title (Hunter), only when the list has no match.** `domain`,
    `type` "personal", `job_titles` (comma-separated), `limit` 10. It returns
    the person with their work email and the pages where they were found.
-3. **Findymail by title, only while it answers,** in place of step 2 when
-   Hunter is unavailable. `website`, `job_titles`, `count` 1.
 
 Reject anyone whose company domain doesn't match the target company: the
 website on their record or their email's domain must be the company's. A
@@ -250,13 +249,13 @@ wanted title, the company has no ready contact yet: note the titles the staff
 list did show.
 
 **Find the email for the chosen person only.** Step 2 returns it. For a person
-from the staff list or Findymail, look it up with their profile URL, or first
-name, last name and company domain. If that finds nothing and the list had
-another person with a wanted title, look that person up once. If there is still
-no email, try the second lookup once for the best person: these are companies
-the user chose, so it is worth it. Use only an address on the company's domain
-or an alias listed in its company data. Never guess an address from a pattern,
-and never use a personal address.
+from the staff list, look it up with their profile URL, or first name, last
+name and company domain. If that finds nothing and the list had another person
+with a wanted title, look that person up once. If there is still no email, try
+the second lookup once for the best person: these are companies the user chose,
+so it is worth it. Use only an address on the company's domain or an alias
+listed in its company data. Never guess an address from a pattern, and never use
+a personal address.
 
 **Confirm the role when needed.** When the newest evidence of a person's role is
 more than a year old, or two sources disagree, run one role check: `query`
@@ -326,19 +325,19 @@ keys, tokens or approval links.
 {
   "skill": "sales-qualified-accounts",
   "inputs": {"offer": "Invoice approval software for multi-site businesses", "titles": ["Finance Director", "CFO"], "deal_breakers": ["fewer than 5 sites"], "research": 10, "list_size": 38},
-  "approved_max_usd": "1.600000",
+  "approved_max_usd": "1.590000",
   "spent_usd": "0.214600",
-  "prices_checked_at": "2026-10-14T09:30:00Z",
+  "prices_checked_at": "2026-12-23T09:30:00Z",
   "resting": {},
   "next_in_list": 11,
   "companies": [
-    {"domain": "example.com", "verdict": "Contact now", "why_now": "Appointed a Finance Director", "why_now_date": "2026-09-12", "why_now_url": "https://example.com/news/finance-director", "fit_url": "https://example.com/about", "email_status": "verified", "verified_on": "2026-10-14"}
+    {"domain": "example.com", "verdict": "Contact now", "why_now": "Appointed a Finance Director", "why_now_date": "2026-11-12", "why_now_url": "https://example.com/news/finance-director", "fit_url": "https://example.com/about", "email_status": "verified", "verified_on": "2026-12-23"}
   ],
   "calls": [
-    {"tool_id": "serper.google-search", "for": "example.com", "run_id": "…", "status": "succeeded", "cost_usd": "0.002500"}
+    {"tool_id": "scrapecreators.v1-google-search", "for": "example.com", "run_id": "…", "status": "succeeded", "cost_usd": "0.002700"}
   ],
   "pending": [],
-  "updated_at": "2026-10-14T09:36:12Z"
+  "updated_at": "2026-12-23T09:36:12Z"
 }
 ```
 
@@ -362,9 +361,9 @@ Follow [the result template](assets/qualified-accounts-template.md) and
 
    ```text
    ### 1. Northwind Dental Group · Contact now
-   - Why now: Appointed a Finance Director, 12 Sep 2026 · [source](https://example.com/news/finance-director)
+   - Why now: Appointed a Finance Director, 12 Nov 2026 · [source](https://example.com/news/finance-director)
    - Fit: 16 dental practices in North West England, 240 staff · [website](https://example.com/about)
-   - Who: Sam Example, Finance Director · verified 14 Oct 2026 · sam@example.com
+   - Who: Sam Example, Finance Director · verified 23 Dec 2026 · sam@example.com
    - Opening question: "With a new finance lead in place, how are supplier invoices from 16 practices approved today?"
    ```
 
@@ -379,7 +378,7 @@ Follow [the result template](assets/qualified-accounts-template.md) and
 4. **What failed, with a priced retry,** for example "2 failed: provider
    unavailable, not charged. Retry with the backup route for up to $0.28?",
    and what is left on the list: "28 more on your list. Research the next 10
-   for up to $1.60?"
+   for up to $1.59?"
 5. **Before you email,** in plain words:
    - Keep each contact's Source URL. In the UK and EU you must tell people where
      you got their details, in your first email at the latest (GDPR Article

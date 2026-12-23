@@ -1,5 +1,22 @@
 # Changelog
 
+## 6.2.0 — 2026-12-23
+
+Moves off tools that are leaving Scrollport, with a fresh live run on five
+named companies.
+
+- News comes from ScrapeCreators' Google Search ($0.0027) instead of Serper.
+  The search names the trade and the kind of event, because a name and a city
+  returned menus and job adverts.
+- The date that counts is when something happened, not when it was written
+  about.
+- Pages your agent can't read itself come from Firecrawl Scrape ($0.0025)
+  instead of Bright Data.
+- Findymail's optional title search is gone. The staff list and Hunter's title
+  search already did that job.
+- At prices inspected on 23 December 2026, 10 companies from a longer list cost
+  at most $1.59 and the 5-company trial at most $0.82.
+
 ## 6.1.2 — 2026-11-09
 
 Wording only. Adds a link to the Skill's page on scrollport.com (an example result, prices and setup), so readers on ClawHub and other mirrors can find it. The workflow, tools, prices and verification are unchanged.

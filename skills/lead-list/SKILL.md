@@ -95,30 +95,26 @@ from the inspect response, not from memory or this table. If a tool here is
 gone, choose the closest live tool for the same job, inspect it and say so in
 the plan.
 
-| Job | Tool | Price on 14 Oct 2026 |
+| Job | Tool | Price on 23 Dec 2026 |
 | --- | --- | --- |
 | Find companies | `hunter.discover` | $0.0025 per search, up to 100 companies |
 | Company data: industry, size, location, description | `hunter.companies-enrich` | $0.0067 |
 | People step 1: list the staff, with titles | `leadmagic.employee-finder` | $0.0175 for 10 people, $0.035 for 20 |
 | People step 2: search by title, with work email | `hunter.domain-email-search-flex` | $0.0335 for up to 10 people |
-| People step 3: by title, only while it answers | `findymail.search-employees` | $0.0278 for 1 person |
 | Confirm a current role, when needed | `exa.people-search` | $0.0098 |
-| Work email for people from steps 1 and 3 | `quickenrich.people-email-find` | $0.0068 |
+| Work email for a person from step 1 | `quickenrich.people-email-find` | $0.0068 |
 | Work email, second try | `leadmagic.people-email-find` | $0.035 |
 | Check the email | `millionverifier.people-email-verify` | $0.0025 |
 
-Three prices depend on a size setting, and the listed price is the most one
-call can cost. LeadMagic's list is billed per person asked for, so `limit` 10
-costs half the listed price for 20. Hunter's title search is billed per 10
-results, so `limit` 10 costs a tenth of the price listed for 100. Findymail is
-billed per person returned, so `count` 1 costs a twentieth of the price listed
-for 20. If you can't tell how a setting changes the price, quote the listed
-price.
+Two prices depend on a size setting, and the listed price is the most one call
+can cost. LeadMagic's list is billed per person asked for, so `limit` 10 costs
+half the listed price for 20. Hunter's title search is billed per 10 results,
+so `limit` 10 costs a tenth of the price listed for 100. If you can't tell how
+a setting changes the price, quote the listed price.
 
 Check that people steps 1 and 2 are live before relying on them. If neither is,
 stop and say: "People search is unavailable right now; nothing was charged.
-Please try again later." Step 3 joins whenever inspect shows it live and it
-answers; nothing in this Skill needs to change when it does.
+Please try again later."
 
 Read the available balance with `get_wallet` (free).
 
@@ -134,22 +130,22 @@ contacts           N × (staff list + the dearest way to one email + email check
 role checks        up to N ÷ 5, rounded up, × role-check price
 ```
 
-The dearest way to one email is the largest of: a Hunter title search (it
-returns the email), a Findymail title search plus one email lookup, or two
-email lookups. At 14 Oct 2026 prices that is $0.0346, so one contact costs at
-most $0.0175 + $0.0346 + $0.0025 = $0.0546 at companies of up to 50 staff, and
-the maximum is $0.71 for 10 contacts, $1.76 for 25, $3.51 for 50 and $7.01 for
-100. Where companies have more than 50 staff, the staff list asks for 20 people
-and the maximum is $0.89, $2.20, $4.39 and $8.76. Round up to the cent. Most
-runs cost far less: a contact found on the first try costs $0.0335 (company
-data, staff list, one email lookup and the check).
+The dearest way to one email is the larger of a Hunter title search (it
+returns the email) and two email lookups. At 23 Dec 2026 prices that is
+$0.0335, so one contact costs at most $0.0175 + $0.0335 + $0.0025 = $0.0535 at
+companies of up to 50 staff, and the maximum is $0.70 for 10 contacts, $1.74
+for 25, $3.46 for 50 and $6.90 for 100. Where companies have more than 50
+staff, the staff list asks for 20 people and the maximum is $0.88, $2.17, $4.33
+and $8.65. Round up to the cent. Most runs cost far less: a contact found on
+the first try costs $0.0335 (company data, staff list, one email lookup and the
+check).
 
 Show the plan, with the titles, in plain words and ask once, for example:
 
 > I'll find UK accounting firms with 10 to 50 staff, check each firm's website,
 > industry, size and location, and find one Managing Partner, Partner, Director
 > or Owner per firm with a work email checked today. 25 contacts, maximum
-> $1.76: you pay only for calls that complete, and most runs cost less. About
+> $1.74: you pay only for calls that complete, and most runs cost less. About
 > 10 minutes. Shall I start?
 
 If the available balance is below the maximum, say so and offer 10 contacts
@@ -212,8 +208,6 @@ should not pass N. For each company, use the titles in the plan, in order:
    above 0). `domain`, `type` "personal", `job_titles` (comma-separated),
    `limit` 10. It returns the person with their work email and the pages where
    they were found.
-3. **Findymail by title, only while it answers,** in place of step 2 when
-   Hunter is unavailable. `website`, `job_titles`, `count` 1.
 
 Reject anyone whose company domain doesn't match the target company: the
 website on their record or their email's domain must be the company's. A
@@ -223,12 +217,12 @@ staff list did show, then go to the next company; a new company costs less than
 more searches.
 
 **Find the email for the chosen person only.** Step 2 returns it. For a person
-from the staff list or Findymail, look it up with their profile URL, or first
-name, last name and company domain. If that finds nothing and the list had
-another person with a wanted title, look that person up once. If there is still
-no email, go to the next company. Use only an address on the company's domain
-or an alias listed in its company data. Never guess an address from a pattern,
-and never use a personal address.
+from the staff list, look it up with their profile URL, or first name, last
+name and company domain. If that finds nothing and the list had another person
+with a wanted title, look that person up once. If there is still no email, go to
+the next company. Use only an address on the company's domain or an alias listed
+in its company data. Never guess an address from a pattern, and never use a
+personal address.
 
 If you run out of fitting companies before N contacts are ready, go back once,
 while the approved maximum allows: where a wanted person had no email, try the
@@ -290,21 +284,21 @@ or approval links.
 {
   "skill": "lead-list",
   "inputs": {"customer": "UK accounting firms with 10 to 50 staff", "titles": ["Managing Partner", "Partner", "Director", "Owner"], "contacts": 25},
-  "approved_max_usd": "1.760000",
+  "approved_max_usd": "1.740000",
   "spent_usd": "0.412300",
-  "prices_checked_at": "2026-10-14T09:30:00Z",
-  "resting": {"findymail.search-employees": "2026-10-14T09:42:00Z"},
+  "prices_checked_at": "2026-12-23T09:30:00Z",
+  "resting": {"leadmagic.employee-finder": "2026-12-23T09:42:00Z"},
   "searched": 12,
   "ready": 9,
   "titles_seen": {"Partner": 7, "Director": 5, "Owner": 2},
   "companies": [
-    {"domain": "example.com", "status": "ready", "why": "Bookkeeping for UK tradespeople · 23 staff · Bristol, UK", "email_status": "verified", "verified_on": "2026-10-14", "source_url": "https://example.com/team"}
+    {"domain": "example.com", "status": "ready", "why": "Bookkeeping for UK tradespeople · 23 staff · Bristol, UK", "email_status": "verified", "verified_on": "2026-12-23", "source_url": "https://example.com/team"}
   ],
   "calls": [
     {"tool_id": "leadmagic.employee-finder", "for": "example.com", "run_id": "…", "status": "succeeded", "cost_usd": "0.017500"}
   ],
   "pending": [],
-  "updated_at": "2026-10-14T09:36:12Z"
+  "updated_at": "2026-12-23T09:36:12Z"
 }
 ```
 
