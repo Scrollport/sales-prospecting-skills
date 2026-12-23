@@ -64,9 +64,9 @@ approval, consumer or cadence.
 - **Proof:** a why-it-matched line for every company, dated and linked why-now
   evidence, same-day email checks and the exact amount spent; the requested
   number is not guaranteed.
-- **Low-friction trial:** 10 Find Leads contacts for at most $0.71, or 5
-  Research My Accounts companies for at most $0.83, at prices inspected on
-  14 October 2026.
+- **Low-friction trial:** 10 Find Leads contacts for at most $0.70, or 5
+  Research My Accounts companies for at most $0.82, at prices inspected on
+  23 December 2026.
 - **Honest boundary:** a checked email and a reason to reach out now are not
   buying intent or sent outreach.
 

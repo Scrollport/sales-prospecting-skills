@@ -21,7 +21,6 @@ const ACCOUNT_COLUMNS = [...LEAD_COLUMNS, "Why now", "Why-now date", "Why-now UR
 const CONTACT_ROUTE = [
   "hunter.domain-email-search-flex",
   "leadmagic.employee-finder",
-  "findymail.search-employees",
   "exa.people-search",
   "quickenrich.people-email-find",
   "leadmagic.people-email-find",
@@ -184,7 +183,7 @@ test("Research My Accounts keeps its id and former ids and asks five plain quest
   const manifest = readJson("skills/sales-qualified-accounts/skill.json");
   const instructions = flat(read("skills/sales-qualified-accounts/SKILL.md"));
   assert.equal(manifest.title, "Research My Accounts");
-  assert.equal(manifest.version, "6.1.2");
+  assert.equal(manifest.version, "6.2.0");
   assert.equal(manifest.outcome, "Paste companies; learn which to contact now, why (with dated sources) and whom.");
   for (const alias of ["scrollport-qualified-accounts", "scrollport-qualified-accounts-weekly", "qualified-accounts-to-contact", "research-my-accounts"]) {
     assert(manifest.aliases.includes(alias), alias);
@@ -196,7 +195,7 @@ test("Research My Accounts keeps its id and former ids and asks five plain quest
   // The spend input became one computed maximum that the user approves; the trial is five
   // companies, priced for an agent that cannot read web pages itself.
   assert(manifest.approvals.some((approval) => approval.includes("one maximum price")));
-  assert.equal(manifest.cost.trial_safe_max_usd, "0.830000");
+  assert.equal(manifest.cost.trial_safe_max_usd, "0.820000");
   // The former examination and freshness inputs became defaults.
   assert(instructions.includes("up to twice the number asked for in all"));
   assert(instructions.includes("Anything older than 90 days does not count"));
@@ -228,11 +227,11 @@ test("Find Leads promises 25 verified decision-makers and offers research on the
   const manifest = readJson("skills/lead-list/skill.json");
   const instructions = flat(read("skills/lead-list/SKILL.md"));
   assert.equal(manifest.title, "Find Leads");
-  assert.equal(manifest.version, "2.1.2");
+  assert.equal(manifest.version, "2.2.0");
   assert.equal(manifest.outcome, "Describe your customer; get 25 decision-makers with verified work emails and why each company fits.");
   assert.equal(manifest.customer_proven, false);
-  // The trial is the smallest choice, 10 contacts, priced from the 14 October 2026 inspection.
-  assert.equal(manifest.cost.trial_safe_max_usd, "0.710000");
+  // The trial is the smallest choice, 10 contacts, priced from the 23 December 2026 inspection.
+  assert.equal(manifest.cost.trial_safe_max_usd, "0.700000");
   assert(manifest.inputs.length <= 5 && manifest.outputs.length <= 5);
   assert(manifest.inputs.some((input) => input.includes("default 25, one per company")));
   assert(manifest.aliases.includes("find-leads"));
@@ -262,7 +261,7 @@ test("Find Leads applies the fixes from its failed 14 October run", () => {
   // Source URLs are the page the fact came from.
   assert(instructions.includes("never a search-results link such as google.com/search"));
   // The quote follows the new route.
-  assert(instructions.includes("$1.76 for 25"));
+  assert(instructions.includes("$1.74 for 25"));
 });
 
 test("both Skills share one people, email and check route, staff list first", () => {
@@ -272,17 +271,14 @@ test("both Skills share one people, email and check route, staff list first", ()
     const manifest = readJson(`skills/${id}/skill.json`);
     const tools = new Map(manifest.dependencies.catalog_tools.map((tool) => [tool.tool_id, tool]));
     for (const toolId of CONTACT_ROUTE) assert(tools.has(toolId), `${id} lacks ${toolId}`);
-    // Hunter and LeadMagic are relied on; Findymail rejoins whenever it answers, so it never blocks readiness.
     assert.equal(tools.get("hunter.domain-email-search-flex").required, true);
     assert.equal(tools.get("leadmagic.employee-finder").required, true);
-    assert.equal(tools.get("findymail.search-employees").required, false);
     const raw = read(`skills/${id}/SKILL.md`);
     const instructions = flat(raw);
-    // The staff list comes first; a paid title search only when it has no match; Findymail last.
+    // The staff list comes first; a paid title search only when it has no match.
     const list = instructions.indexOf("**List the staff (LeadMagic).**");
     const search = instructions.indexOf("**Search by title (Hunter), only when the list has no match");
-    const findymail = instructions.indexOf("**Findymail by title, only while it answers,**");
-    assert(list > 0 && list < search && search < findymail, `${id} route order`);
+    assert(list > 0 && list < search, `${id} route order`);
     assert(instructions.includes("Find the email for the chosen person only."));
     assert(instructions.includes("A refused call costs nothing: go to the next step at once."));
     assert(instructions.includes("a retry-after time"));

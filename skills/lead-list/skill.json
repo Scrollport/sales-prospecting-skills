@@ -3,7 +3,7 @@
   "schema_version": 2,
   "id": "lead-list",
   "title": "Find Leads",
-  "version": "2.1.2",
+  "version": "2.2.0",
   "status": "verified",
   "customer_proven": false,
   "summary": "Describe the businesses you sell to in one sentence, approve one maximum price, and your agent returns a CRM-ready list of decision-makers whose work emails were checked the same day.",
@@ -33,7 +33,6 @@
       "id": "people-discovery",
       "tool_ids": [
         "leadmagic.employee-finder",
-        "findymail.search-employees",
         "exa.people-search"
       ]
     },
@@ -90,11 +89,6 @@
         "purpose": "People step 2: search by job title, with the work email and source pages, only when the staff list has no match."
       },
       {
-        "tool_id": "findymail.search-employees",
-        "required": false,
-        "purpose": "People step 3: one person by job title, only while the provider answers, in place of step 2 when Hunter is unavailable."
-      },
-      {
         "tool_id": "exa.people-search",
         "required": false,
         "purpose": "Confirm a person's current role when the newest evidence is over a year old or sources disagree."
@@ -102,7 +96,7 @@
       {
         "tool_id": "quickenrich.people-email-find",
         "required": true,
-        "purpose": "Work email for the chosen person from the staff list or Findymail, from their profile URL or name and company domain."
+        "purpose": "Work email for the chosen person from the staff list, from their profile URL or name and company domain."
       },
       {
         "tool_id": "leadmagic.people-email-find",
@@ -133,8 +127,8 @@
   "cost": {
     "currency": "USD",
     "model": "You approve one maximum and pay only for calls that complete. Up to 4 company searches and company data for up to two companies per contact; then for each company a staff list, a title search only when the list has no match, an email lookup for the chosen person and one email check; a role check for at most one contact in five. After the first 10 companies, a run with fewer than 3 ready contacts pauses so you can change titles or stop. Refused calls are not charged.",
-    "trial_safe_max_usd": "0.710000",
-    "notes": "Prices inspected 14 Oct 2026: company search $0.0025; company data $0.0067; LeadMagic staff list $0.0175 for 10 people, $0.035 for 20; Hunter title search $0.0335 for up to 10 people (billed per 10 results; $0.335 is the listed price for 100); Findymail title search $0.0278 per person; role check $0.0098; email lookup $0.0068, second lookup $0.035; email check $0.0025. One contact costs at most $0.0546 at companies of up to 50 staff ($0.0721 above 50). Maximum: 10 contacts $0.71 (the trial), 25 contacts $1.76, 50 contacts $3.51, 100 contacts $7.01 ($0.89, $2.20, $4.39 and $8.76 above 50 staff). A contact found on the first try costs $0.0335; at an 85% staff-list match and 70% email find per lookup a run averages about $0.054 per ready contact, about $1.35 for 25 and $0.54 for 10. The Skill inspects prices again before every quote."
+    "trial_safe_max_usd": "0.700000",
+    "notes": "Prices inspected 23 Dec 2026: company search $0.0025; company data $0.0067; LeadMagic staff list $0.0175 for 10 people, $0.035 for 20; Hunter title search $0.0335 for up to 10 people (billed per 10 results; $0.335 is the listed price for 100); role check $0.0098; email lookup $0.0068, second lookup $0.035; email check $0.0025. One contact costs at most $0.0535 at companies of up to 50 staff ($0.0710 above 50). Maximum: 10 contacts $0.70 (the trial), 25 contacts $1.74, 50 contacts $3.46, 100 contacts $6.90 ($0.88, $2.17, $4.33 and $8.65 above 50 staff). A contact found on the first try costs $0.0335; at an 85% staff-list match and 70% email find per lookup a run averages about $0.054 per ready contact, about $1.35 for 25 and $0.54 for 10. The Skill inspects prices again before every quote."
   },
   "approvals": [
     "Approve one maximum price before the first paid call",
@@ -147,8 +141,8 @@
     "Somewhere to save the CSV and a small progress file, so a later run can skip people you already have"
   ],
   "evidence": {
-    "verified_at": "2026-10-14",
-    "review_due_at": "2026-11-13",
-    "summary_path": "evidence/2026-10-14-verification.md"
+    "verified_at": "2026-12-23",
+    "review_due_at": "2027-01-22",
+    "summary_path": "evidence/2026-12-23-verification.md"
   }
 }

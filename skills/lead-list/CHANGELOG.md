@@ -1,5 +1,13 @@
 # Changelog
 
+## 2.2.0 — 2026-12-23
+
+Drops Findymail's optional title search, which is leaving Scrollport, with a
+fresh live run for 10 contacts. The route is otherwise unchanged.
+
+- At prices inspected on 23 December 2026, 25 contacts cost at most $1.74 and
+  the 10-contact trial at most $0.70.
+
 ## 2.1.2 — 2026-11-09
 
 Wording only. Adds a link to the Skill's page on scrollport.com (an example result, prices and setup), so readers on ClawHub and other mirrors can find it. The workflow, tools, prices and verification are unchanged.
